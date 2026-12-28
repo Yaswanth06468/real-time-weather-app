@@ -1,0 +1,75 @@
+/* Additional global styles complementing the Material UI theme */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f4f8fd;
+  background-image:
+    radial-gradient(circle at 10% 12%, rgba(66, 165, 245, 0.16), transparent 38%),
+    radial-gradient(circle at 90% 8%, rgba(2, 136, 209, 0.12), transparent 36%),
+    linear-gradient(180deg, #f8fbff 0%, #eef5fc 100%);
+  background-attachment: fixed;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle frost/snow sparkle overlay for snowy and freezing (<= 0°C) weather */
+.frost-overlay {
+  background-image:
+    radial-gradient(circle at 14% 24%, rgba(255, 255, 255, 0.72) 0 2px, transparent 3px),
+    radial-gradient(circle at 32% 72%, rgba(255, 255, 255, 0.6) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 58% 18%, rgba(255, 255, 255, 0.68) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 74% 64%, rgba(255, 255, 255, 0.6) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 28%, rgba(255, 255, 255, 0.72) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 46% 48%, rgba(255, 255, 255, 0.48) 0 1.5px, transparent 2.5px);
+}
+
+/* Subtle entrance animation used on dashboard cards */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-slide-up {
+  animation: fadeSlideUp 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Gentle floating motion for the hero weather emblem */
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.gentle-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .fade-slide-up,
+  .gentle-float {
+    animation: none;
+  }
+}
